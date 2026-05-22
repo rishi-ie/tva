@@ -2,7 +2,7 @@
 
 > Your second brain that never forgets.
 
-**TVA** is a simple [pi](https://github.com/earendil-works/pi-coding-agent) extension that keeps context across sessions. It automatically loads your memory, tracks projects, and reminds you what you were working on.
+TVA is a [pi](https://github.com/earendil-works/pi-coding-agent) extension that keeps context across sessions. Automatically loads your memory and reminds you what you were working on.
 
 ## Install
 
@@ -10,32 +10,45 @@
 pi extension install @rishi-ie/tva
 ```
 
-That's it. TVA will auto-start on every session.
-
-## Setup Your Memory
-
-TVA looks for your memory at `~/Documents/TVA/`. Create it:
+## Setup
 
 ```bash
-./scripts/setup-tva.sh
-# or manually:
 mkdir -p ~/Documents/TVA/{projects,skills,extensions,sessions,notes}
 ```
 
-### Required Files
+## File Structure
+
+```
+~/Documents/TVA/
+├── last-session.md      # What you worked on last
+├── soul.md             # Your operating principles
+├── identity.md          # Who you are to the AI
+├── memory.md           # System documentation
+├── pending.md          # Current tasks
+├── blockers.md         # What's blocking you
+├── projects/
+│   ├── project-name/
+│   │   └── README.md
+│   └── README.md
+├── skills/
+├── extensions/
+├── sessions/
+│   └── active/
+└── notes/
+```
+
+## Files
 
 | File | Purpose |
 |------|---------|
-| `last-session.md` | What you worked on last |
-| `soul.md` | Your operating principles |
-| `identity.md` | Who you are to the AI |
-| `memory.md` | System documentation |
-| `pending.md` | Current tasks |
-| `blockers.md` | What's blocking you |
+| `last-session.md` | Summary of last work session |
+| `soul.md` | Operating principles and values |
+| `identity.md` | Who you are, your goals |
+| `pending.md` | Current tasks and todos |
+| `blockers.md` | What's blocking progress |
+| `projects/*/README.md` | Per-project documentation |
 
 ## Commands
-
-Once installed, you have these tools:
 
 - `tva_status` - Check TVA state
 - `tva_query [topic]` - Query memory
@@ -43,9 +56,9 @@ Once installed, you have these tools:
 - `/tva` - Quick status
 - `/tva-last` - Last session summary
 
-## How It Works
+## Example
 
-TVA automatically injects context at the start of every session:
+TVA auto-injects context at session start:
 
 ```
 ═══════════════════════════════════════════
@@ -53,7 +66,7 @@ TVA MEMORY ACTIVE — 2024-01-15
 ═══════════════════════════════════════════
 
 LAST SESSION:
-Worked on the auth module. JWT tokens working...
+Worked on authentication module. JWT tokens working.
 
 PENDING:
 - Add refresh token logic
@@ -62,12 +75,6 @@ PENDING:
 BLOCKERS:
 None
 
-ACTIVE PROJECTS:
-• digital-employees
-• reasoning-engine
-
-═══════════════════════════════════════════
-Full context in ~/Documents/TVA/
 ═══════════════════════════════════════════
 ```
 
