@@ -1,0 +1,11 @@
+{
+  "name": "@rishi-ie/tva",
+  "version": "1.0.0",
+  "description": "Terminal Velocity Amplifier - Your second brain that never forgets",
+  "main": "index.ts",
+  "type": "module",
+  "keywords": ["pi", "extension", "memory", "context"],
+  "author": "Rishi",
+  "license": "MIT",
+  "repository": "https://github.com/rishi-ie/tva"
+}
